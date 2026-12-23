@@ -73,10 +73,6 @@
                 <li><a href="#assembly">全体アセンブリ</a></li>
                 <li><a href="#first-gen">初代</a></li>
             </ul>
-            <div class="toc-actions">
-                <button type="button" class="toc-btn" data-action="expand">すべて開く</button>
-                <button type="button" class="toc-btn" data-action="collapse">すべて閉じる</button>
-            </div>
         </nav>
 
         <div class="project">
@@ -123,15 +119,15 @@
                             </tr>
                             <tr>
                                 <th>本体重量</th>
-                                <td>1. 9 kg</td>
+                                <td>1.9 kg</td>
                             </tr>
                             <tr>
                                 <th>フライホイール重量</th>
-                                <td>1. 05 kg</td>
+                                <td>1.05 kg</td>
                             </tr>
                             <tr>
                                 <th>フライホイール慣性モーメント</th>
-                                <td>1. 3×10<sup>-3</sup> kg・m<sup>2</sup></td>
+                                <td>1.3×10<sup>-3</sup> kg・m<sup>2</sup></td>
                             </tr>
                             <tr>
                                 <th>モータ型式</th>
@@ -204,7 +200,7 @@
                             フライホイール回転部の軸受けは内輪静止外輪回転の構造をとり、外輪に回転荷重が作用するため外輪とフライホイールはしまりばめ、内輪と軸はすきまばめとしています。
                         </p>
                         <p>
-                            はめあい交差はメーカー推奨はめあいの公差に対し、meviy自動見積もりの範囲で設定可能なはめあい交差設定した。
+                            はめあい公差はメーカー推奨はめあいの公差に対し、meviy自動見積もりの範囲で設定可能なはめあい公差設定した。
                             表面性状はmeviyで設定可能な最小値がRa1.6であるのに対し、カタログ基準値はRa0.8であり、挿入が難しかったため、ピカールによる追加研磨を行った。
                         </p>
                         <div class="table-scroll" style="margin-top:8px;">
@@ -312,7 +308,7 @@
                         style="display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover;" />
                 </div>
                 <div style="flex:1 1 480px; max-width:calc(50% - 8px);">
-                    <img src="images/GYRO/20250408_160741.JPG" alt="全体アセンブリ 5"
+                    <img src="images/GYRO/20250408_160741.JPG" alt="全体アセンブリ 4"
                         style="display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover;" />
                 </div>
             </div>
@@ -338,10 +334,9 @@
     <script src="scripts/common.js"></script>
 
     <script>
-        // TOC: open target section and manage expand/collapse for rotor & housing accordions only
+        // TOC: open target section
         (function () {
             const toc = document.querySelector('.toc');
-            const detailsList = Array.from(document.querySelectorAll('#rotor details.accordion, #housing details.accordion'));
 
             function openFromHash() {
                 const id = decodeURIComponent(location.hash.replace('#', ''));
@@ -368,11 +363,6 @@
                         if (d && d.tagName.toLowerCase() === 'details') d.open = true;
                         history.pushState(null, '', '#' + id);
                         openFromHash();
-                    }
-                    const btn = e.target.closest('.toc-btn');
-                    if (btn) {
-                        const act = btn.dataset.action;
-                        detailsList.forEach(d => d.open = (act === 'expand'));
                     }
                 });
             }
